@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a2332;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #1a2332;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a2332;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="text"]:invalid:not(:placeholder-shown),
+        input[type="email"]:invalid:not(:placeholder-shown) {
+            border-color: #e74c3c;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23666' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #667eea;
+            flex-shrink: 0;
+        }
+
+        input[type="checkbox"]:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .checkbox-label {
+            color: #4a5568;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 24px;
+            background: #1a2332;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background: #2d3748;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 35, 50, 0.4);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            padding: 20px;
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 8px;
+            color: #155724;
+            margin-bottom: 24px;
+            animation: slideDown 0.4s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #155724;
+        }
+
+        .success-message p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            select,
+            textarea,
+            button {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Entre em Contato</h1>
+        <p class="subtitle">Preencha o formulário abaixo e entraremos em contato em breve.</p>
+
+        <!-- Mensagem de Sucesso -->
+        <div id="successMessage" class="success-message" role="alert" aria-live="polite" aria-atomic="true">
+            <h2>✓ Mensagem Enviada com Sucesso!</h2>
+            <p>Obrigado pelo seu contato. Retornaremos em breve.</p>
+        </div>
+
+        <!-- Formulário -->
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="nome">
+                    Nome Completo <span class="required" aria-label="campo obrigatório">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="nome" 
+                    name="nome" 
+                    required 
+                    placeholder="Digite seu nome completo"
+                    aria-required="true"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    E-mail <span class="required" aria-label="campo obrigatório">*</span>
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    placeholder="seu@email.com"
+                    aria-required="true"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="assunto">
+                    Assunto <span class="required" aria-label="campo obrigatório">*</span>
+                </label>
+                <select id="assunto" name="assunto" required aria-required="true">
+                    <option value="">Selecione um assunto</option>
+                    <option value="duvida">Dúvida</option>
+                    <option value="sugestao">Sugestão</option>
+                    <option value="reclamacao">Reclamação</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mensagem">
+                    Mensagem <span class="required" aria-label="campo obrigatório">*</span>
+                </label>
+                <textarea 
+                    id="mensagem" 
+                    name="mensagem" 
+                    required 
+                    placeholder="Escreva sua mensagem aqui..."
+                    aria-required="true"
+                ></textarea>
+            </div>
+
+            <div class="checkbox-group">
+                <input 
+                    type="checkbox" 
+                    id="confirmacao" 
+                    name="confirmacao"
+                    aria-describedby="confirmacao-desc"
+                >
+                <label for="confirmacao" class="checkbox-label" id="confirmacao-desc">
+                    Confirmo que li e concordo com o envio das informações acima
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled aria-disabled="true">
+                Enviar Mensagem
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const checkbox = document.getElementById('confirmacao');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        // Habilitar/desabilitar botão baseado no checkbox
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                submitBtn.disabled = false;
+                submitBtn.setAttribute('aria-disabled', 'false');
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-disabled', 'true');
+            }
+        });
+
+        // Interceptar envio do formulário
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validação customizada
+            const nome = document.getElementById('nome');
+            const email = document.getElementById('email');
+            const assunto = document.getElementById('assunto');
+            const mensagem = document.getElementById('mensagem');
+
+            let isValid = true;
+
+            // Validar campos
+            if (!nome.value.trim()) {
+                nome.setCustomValidity('Por favor, informe seu nome completo.');
+                isValid = false;
+            } else {
+                nome.setCustomValidity('');
+            }
+
+            if (!email.value.trim() || !email.validity.valid) {
+                email.setCustomValidity('Por favor, informe um e-mail válido.');
+                isValid = false;
+            } else {
+                email.setCustomValidity('');
+            }
+
+            if (!assunto.value) {
+                assunto.setCustomValidity('Por favor, selecione um assunto.');
+                isValid = false;
+            } else {
+                assunto.setCustomValidity('');
+            }
+
+            if (!mensagem.value.trim()) {
+                mensagem.setCustomValidity('Por favor, escreva sua mensagem.');
+                isValid = false;
+            } else {
+                mensagem.setCustomValidity('');
+            }
+
+            // Reportar validação
+            if (!isValid) {
+                form.reportValidity();
+                return;
+            }
+
+            // Se tudo válido, mostrar mensagem de sucesso
+            successMessage.classList.add('show');
+            
+            // Scroll suave para a mensagem
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Limpar formulário
+            form.reset();
+            
+            // Desabilitar botão novamente
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-disabled', 'true');
+
+            // Esconder mensagem após 5 segundos
+            setTimeout(function() {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // Limpar mensagens de erro ao digitar
+        const inputs = form.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                this.setCustomValidity('');
+            });
+        });
+    </script>
+</body>
+</html>
